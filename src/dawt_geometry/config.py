@@ -18,7 +18,7 @@ class DesignParameters:
     resolution_origin_r: float = 0.0
     sector_angle_deg: float = 120.0
     rotor_radius: float = 450.0
-    turbine_origin_x: float = -2.5
+    turbine_origin_x: float = 7.5
     turbine_blade_count: int = 3
     turbine_airfoil_points: int = 61
     turbine_airfoil_tanh_beta: float = 2.0
@@ -29,22 +29,22 @@ class DesignParameters:
     hub_radius: float = 45.0
     hub_origin_x: float = 335.0
     hub_origin_r: float = 0.0
-    duct_origin_x: float = -72.0
-    duct_origin_r: float = 475.0
+    duct_origin_x: float = -26.0
+    duct_origin_r: float = 462.5
     duct_chord: float = 90.0
-    duct_thickness: float = 2.0
-    duct_flange_length: float = 73.22
-    duct_flange_angle_deg: float = 83.83
-    duct_lower_crest_location: float = 0.27530
-    duct_lower_crest_height: float = -0.0847
-    duct_lower_crest_curvature: float = 2.5944
-    duct_lower_trailing_edge_height: float = 0.002
-    duct_lower_trailing_edge_slope_deg: float = -5.335
+    duct_thickness: float = 1.0
+    duct_flange_length: float = 61.64022
+    duct_flange_angle_deg: float = 85.24093
+    duct_lower_crest_location: float = 0.26486
+    duct_lower_crest_height: float = -0.14726
+    duct_lower_crest_curvature: float = 0.29993
+    duct_lower_trailing_edge_height: float = 0.12748
+    duct_lower_trailing_edge_slope_deg: float = 15.53434
     duct_reverse: bool = False
     duct_points: int = 180
-    mrf_clearance: float = 5.0
-    mrf_min_extension: float = 10.0
-    mrf_max_extension: float = 20.0
+    mrf_clearance: float = 1.0
+    mrf_min_extension: float = 5.0
+    mrf_max_extension: float = 10.0
 
 
 OUTPUT_NAMES = {

@@ -93,22 +93,32 @@ def mrf_zone(parameters: DesignParameters, duct_profile):
     if min(radius for _, radius in upper) <= 0:
         raise ValueError("The MRF clearance offset crosses the rotation axis.")
 
-    upper_points = [Base.Vector(x_value, radius, 0)
-                    for x_value, radius in upper]
-    unique_upper = []
-    for point in upper_points:
-        if not unique_upper or point.sub(unique_upper[-1]).Length > 1e-7:
-            unique_upper.append(point)
-    if len(unique_upper) < 2:
+    offset_points = [
+        (airfoil_x_start, airfoil_start_radius),
+        *((x_value, radius) for x_value, radius in offset_surface
+          if airfoil_x_start < x_value < airfoil_x_end),
+        (airfoil_x_end, airfoil_end_radius),
+    ]
+    spline_points = []
+    for x_value, radius in offset_points:
+        point = Base.Vector(x_value, radius, 0)
+        if not spline_points or point.sub(spline_points[-1]).Length > 1e-7:
+            spline_points.append(point)
+    if len(spline_points) < 2:
         raise RuntimeError("The MRF duct-clearance boundary has insufficient points.")
 
     axis_start = Base.Vector(x_start, 0, 0)
     axis_end = Base.Vector(x_end, 0, 0)
-    upper_edge = _spline_edge(list(reversed(unique_upper)))
+    extension_start = Base.Vector(airfoil_x_start, airfoil_start_radius, 0)
+    extension_end = Base.Vector(airfoil_x_end, airfoil_end_radius, 0)
+    upper_start = Base.Vector(x_start, airfoil_start_radius, 0)
+    upper_end = Base.Vector(x_end, airfoil_end_radius, 0)
     wire = Part.Wire([
         Part.makeLine(axis_start, axis_end),
-        Part.makeLine(axis_end, unique_upper[-1]),
-        upper_edge,
-        Part.makeLine(unique_upper[0], axis_start),
+        Part.makeLine(axis_end, upper_end),
+        Part.makeLine(upper_end, extension_end),
+        _spline_edge(list(reversed(spline_points))),
+        Part.makeLine(extension_start, upper_start),
+        Part.makeLine(upper_start, axis_start),
     ])
     return checked(Part.Face(wire), "MRF zone profile")
